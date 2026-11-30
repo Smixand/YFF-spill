@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c0cwj5hlxfon8"]
+
+[ext_resource type="PackedScene" uid="uid://ceookbbns1070" path="res://LEVEL/game.blend" id="1_37kl0"]
+[ext_resource type="PackedScene" uid="uid://dx1hyo51wjggp" path="res://player.tscn" id="2_8uh7m"]
+
+[node name="Node3D" type="Node3D" unique_id=795779393]
+
+[node name="CharacterBody3D" parent="." unique_id=1957260017 instance=ExtResource("2_8uh7m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.483343, 3.9105117, -2.3815243)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=919251924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.957291, 2.115923, -3.847824)
+size = Vector3(8.713501, 1, 8.004517)
+
+[node name="game" parent="." unique_id=1394293405 instance=ExtResource("1_37kl0")]
