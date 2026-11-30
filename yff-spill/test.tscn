@@ -9,7 +9,7 @@ size = Vector3(37.324158, 1.0869141, 37.56192)
 [node name="Node3D" type="Node3D" unique_id=795779393]
 
 [node name="CharacterBody3D" parent="." unique_id=1957260017 instance=ExtResource("2_8uh7m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.795219, 1.0082073, -9.862114)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.559219, 2.9324641, -8.701956)
 
 [node name="game" parent="." unique_id=1394293405 instance=ExtResource("1_37kl0")]
 
