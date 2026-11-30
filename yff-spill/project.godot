@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="YFF-spill"
-run/main_scene="uid://dx1hyo51wjggp"
+run/main_scene="uid://c0cwj5hlxfon8"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
