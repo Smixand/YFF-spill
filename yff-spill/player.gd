@@ -3,7 +3,7 @@ extends CharacterBody3D
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
-const sensitivity = 0.03
+const sensitivity = 0.01
 
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
