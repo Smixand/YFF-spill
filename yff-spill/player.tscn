@@ -16,7 +16,7 @@ mesh = SubResource("CapsuleMesh_nfc4p")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2132080500]
 shape = SubResource("ConcavePolygonShape3D_onrkg")
 
-[node name="Node3D" type="Node3D" parent="." unique_id=2044040662]
+[node name="Head" type="Node3D" parent="." unique_id=2044040662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71883714, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=255714037]
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=255714037]
