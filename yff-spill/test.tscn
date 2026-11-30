@@ -3,21 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://ceookbbns1070" path="res://LEVEL/game.blend" id="1_37kl0"]
 [ext_resource type="PackedScene" uid="uid://dx1hyo51wjggp" path="res://player.tscn" id="2_8uh7m"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_hmgnj"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ial2q"]
+size = Vector3(37.324158, 1.0869141, 37.56192)
 
 [node name="Node3D" type="Node3D" unique_id=795779393]
 
 [node name="CharacterBody3D" parent="." unique_id=1957260017 instance=ExtResource("2_8uh7m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.04284, 5.344405, 4.6883087)
-
-[node name="Marker3D" type="Marker3D" parent="CharacterBody3D" unique_id=209424908]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.970336, -10.742905)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.795219, 1.0082073, -9.862114)
 
 [node name="game" parent="." unique_id=1394293405 instance=ExtResource("1_37kl0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76818943, 0.32416916, 0)
-top_level = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="game" unique_id=563735271]
-physics_interpolation_mode = 1
-transform = Transform3D(43.87681, 0, 0, 0, 1, 0, 0, 0, 32.225517, 11.58233, -0.7665796, -6.711685)
-shape = SubResource("BoxShape3D_hmgnj")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="game" unique_id=1208734902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.520966, -0.7829933, -9.102615)
+shape = SubResource("BoxShape3D_ial2q")
