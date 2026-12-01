@@ -4,12 +4,5 @@
 
 [node name="Node3D" type="Node3D" unique_id=546922979]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=486571163]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15722656, 0.065286815, -2.4412842)
-use_collision = true
-collision_layer = 3
-collision_mask = 3
-size = Vector3(7.1816406, 0.29248047, 9.615967)
-
 [node name="CharacterBody3D" parent="." unique_id=1957260017 instance=ExtResource("1_1uwqr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21781158, 1.2942184, -1.0478144)
