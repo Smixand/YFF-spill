@@ -3,10 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://dx1hyo51wjggp" path="res://player.tscn" id="2_8uh7m"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_nfc4p"]
-size = Vector3(11.766663, 1, 15.572266)
+size = Vector3(49.82582, 1, 15.572266)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nfc4p"]
-size = Vector3(11.715393, 1, 15.699219)
+size = Vector3(49.7267, 1, 15.699219)
 
 [node name="Node3D" type="Node3D" unique_id=795779393]
 
@@ -16,9 +16,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42652512, 3.5637455, -3.33
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=297097179]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=165988499]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22988892, 0, -7.286133)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1044083, 0, -7.286133)
 mesh = SubResource("BoxMesh_nfc4p")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=599873366]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21109009, 0, -7.3496094)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0603256, 0, -7.3496094)
 shape = SubResource("BoxShape3D_nfc4p")
+debug_fill = false
