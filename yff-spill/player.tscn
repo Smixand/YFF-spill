@@ -23,7 +23,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71883714, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=255714037]
 
-[node name="wppl" type="Node3D" parent="Head/Camera3D" unique_id=1900317225]
+[node name="wppl" type="Node3D" parent="Head" unique_id=1900317225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.634044, -0.13150555, -0.9394237)
-
-[node name="BulletSpawn" type="Marker3D" parent="Head/Camera3D/wppl" unique_id=1101365771]

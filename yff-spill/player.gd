@@ -16,9 +16,9 @@ var gun = "arms"
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
-func pickup_weapon(gun):
+func pickup_weapon():
 	var equip = weapon.instantiate()
-	$Head/Camera3D/wppl.add_child(equip)
+	$Head/wppl.add_child(equip)
 	equip.position = Vector3.ZERO	
 
 func _unhandled_input(event):
@@ -40,10 +40,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("ui_accept"):
 		velocity.y = JUMP_VELOCITY
 		
-	
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir = Input.get_vector("left", "right", "up", "down")
 	var direction = (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
@@ -55,13 +51,13 @@ func _physics_process(delta: float) -> void:
 		
 	move_and_slide()
 
-func _process(delta:float) -> void:
-	if Input.is_action_just_pressed("shoot"):
-		if gun == "glock":
-			var bullet = bullet_scene.instantiate()
-			get_tree().current_scene.add_child(bullet)
+#func _process(delta:float) -> void:
+	#if Input.is_action_just_pressed("shoot"):
+		#if gun == "glock":
+		#	var bullet = bullet_scene.instantiate()
+		#	get_tree().current_scene.add_child(bullet)
 
-			bullet.global_transform = $Head/Camera3D/wppl/BulletSpawn.global_transform
+		#	bullet.global_transform = $Head/Camera3D/wppl/BulletSpawn.global_transform
 		
 
 
