@@ -5,12 +5,21 @@ var speed = 5.0
 const JUMP_VELOCITY = 4.5
 const sensitivity = 0.01
 
+var gun = "arms"
+
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
 
+@export var weapon : PackedScene
+@export var bullet_scene : PackedScene
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func pickup_weapon(gun):
+	var equip = weapon.instantiate()
+	$Head/Camera3D/wppl.add_child(equip)
+	equip.position = Vector3.ZERO	
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -30,6 +39,8 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_pressed("ui_accept"):
 		velocity.y = JUMP_VELOCITY
+		
+	
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -41,5 +52,17 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
-
+		
 	move_and_slide()
+
+func _process(delta:float) -> void:
+	if Input.is_action_just_pressed("shoot"):
+		if gun == "glock":
+			var bullet = bullet_scene.instantiate()
+			get_tree().current_scene.add_child(bullet)
+
+			bullet.global_transform = $Head/Camera3D/wppl/BulletSpawn.global_transform
+		
+
+
+	

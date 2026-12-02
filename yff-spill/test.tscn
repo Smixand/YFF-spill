@@ -1,6 +1,24 @@
 [gd_scene format=3 uid="uid://c0cwj5hlxfon8"]
 
+[ext_resource type="Script" uid="uid://2v8k585je6ng" path="res://test.gd" id="1_ppyta"]
+[ext_resource type="Texture2D" uid="uid://c8e8mhvk17ai5" path="res://assets/Crosshair 3213415.png" id="2_6uqi0"]
 [ext_resource type="PackedScene" uid="uid://dx1hyo51wjggp" path="res://player.tscn" id="2_8uh7m"]
+[ext_resource type="PackedScene" uid="uid://bmbqefoj2kpqw" path="res://glock_pickup.tscn" id="3_6uqi0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ppyta"]
+ground_curve = 0.045947917
+
+[sub_resource type="Sky" id="Sky_37kl0"]
+sky_material = SubResource("ProceduralSkyMaterial_ppyta")
+
+[sub_resource type="Environment" id="Environment_37kl0"]
+background_mode = 2
+sky = SubResource("Sky_37kl0")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 2.55
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_8uh7m"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_nfc4p"]
 size = Vector3(49.82582, 1, 15.572266)
@@ -9,6 +27,11 @@ size = Vector3(49.82582, 1, 15.572266)
 size = Vector3(49.7267, 1, 15.699219)
 
 [node name="Node3D" type="Node3D" unique_id=795779393]
+script = ExtResource("1_ppyta")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1673966651]
+environment = SubResource("Environment_37kl0")
+camera_attributes = SubResource("CameraAttributesPractical_8uh7m")
 
 [node name="CharacterBody3D" parent="." unique_id=1957260017 instance=ExtResource("2_8uh7m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42652512, 3.5637455, -3.3343964)
@@ -23,3 +46,30 @@ mesh = SubResource("BoxMesh_nfc4p")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0603256, 0, -7.3496094)
 shape = SubResource("BoxShape3D_nfc4p")
 debug_fill = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=889206415]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1505081432]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=965673304]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -8.5
+offset_top = -8.5
+offset_right = 8.5
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6uqi0")
+stretch_mode = 3
+
+[node name="Area3D" parent="." unique_id=210033974 instance=ExtResource("3_6uqi0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.007698, 0)

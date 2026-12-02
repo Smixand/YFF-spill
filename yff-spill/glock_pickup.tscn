@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bmbqefoj2kpqw"]
+
+[ext_resource type="Script" uid="uid://b3gjmwrt37w3p" path="res://glock_pickup.gd" id="1_4tqs8"]
+[ext_resource type="PackedScene" uid="uid://ygco626wpcn0" path="res://LEVEL/glock 1.blend" id="2_1vkce"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nfc4p"]
+size = Vector3(0.30249023, 0.60461426, 1.2592773)
+
+[node name="Area3D" type="Area3D" unique_id=210033974]
+script = ExtResource("1_4tqs8")
+
+[node name="glock 1" parent="." unique_id=1408639681 instance=ExtResource("2_1vkce")]
+transform = Transform3D(-6.4393864, 0, -1.464304e-06, 0, 9.020698, 0, 5.62949e-07, 0, -16.749685, -0.098576665, -9.289057, -1.8518578)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1745297667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14782715, -0.19769287, -0.12963867)
+shape = SubResource("BoxShape3D_nfc4p")
