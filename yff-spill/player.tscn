@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ihbdufiblrq3" path="res://player.gd" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://q5kq1p1gjx3n" path="res://glock.tscn" id="2_onrkg"]
+[ext_resource type="PackedScene" uid="uid://dsnt2lb5kcobs" path="res://flashlight.tscn" id="2_sweqy"]
 [ext_resource type="PackedScene" uid="uid://b1de8u1xx7r70" path="res://bullet.tscn" id="3_i3pqv"]
 [ext_resource type="AudioStream" uid="uid://bhyl8707po115" path="res://assets/audio/eaglaxle-gun-shot-2-530789.mp3" id="4_hqtel"]
 [ext_resource type="AudioStream" uid="uid://dl38siqbqthuu" path="res://assets/audio/reload-gun-sound_CpHCnmK.mp3" id="5_sweqy"]
@@ -15,6 +16,7 @@ data = PackedVector3Array(0, 1.3582, 0, 0, 1.3582, 0, 0, 1.3506, -0.086799994, 0
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1957260017 groups=["player"]]
 script = ExtResource("1_4flbx")
 weapon = ExtResource("2_onrkg")
+flash = ExtResource("2_sweqy")
 bullet_scene = ExtResource("3_i3pqv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1695994795]
@@ -31,6 +33,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71883714, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=255714037]
 fov = 80.0
 far = 500.0
+
+[node name="wppl_aim" type="Node3D" parent="Head/Camera3D" unique_id=1994825709 groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0064959526, -0.36894703, -1.5203494)
+
+[node name="BulletSpawn" type="Node3D" parent="Head/Camera3D/wppl_aim" unique_id=1316078667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045093596, 0, -0.16691661)
 
 [node name="wppl" type="Node3D" parent="Head/Camera3D" unique_id=1900317225 groups=["player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65769345, -0.18447351, -1.0029846)

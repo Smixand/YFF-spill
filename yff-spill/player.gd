@@ -9,27 +9,54 @@ var guneq = false
 var reloading = false
 var ammo = 12
 
+var inventory = ["arms","arms","arms"]
+var using="arms"
+
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
 
 @export var weapon : PackedScene
+@export var flash : PackedScene
 @export var bullet_scene : PackedScene
 
 @export var bob_frequency = 2.0
 @export var bob_amplitude = 0.04
 
+@export var aim_speed = 8.0
+
+var aiming = false
+var normal_position: Vector3
+var aim_position: Vector3
+
 var bob_time = 0.0
 var camera_start_position: Vector3
 
 func _ready():
+	normal_position = $Head/Camera3D/wppl.position
+	aim_position = $Head/Camera3D/wppl_aim.position
+	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	camera_start_position = camera.position	
 
-func pickup_weapon():
-	var equip = weapon.instantiate()
-	guneq = true
-	$Head/Camera3D/wppl.add_child(equip)
-	equip.position = Vector3.ZERO	
+func pickup_weapon(newitem):
+	for x in range(inventory.size()):
+		if inventory[x]=="arms":
+			inventory[x]=newitem
+			break
+	print(inventory)
+
+			
+func inHand():
+	if using == "pistol":
+		var equip = weapon.instantiate()
+		guneq = true
+		$Head/Camera3D/wppl.add_child(equip)
+		equip.position = Vector3.ZERO
+	if using == "flashlight":
+		var equip = flash.instantiate()
+		guneq = true
+		$Head/Camera3D/wppl.add_child(equip)
+		equip.position = Vector3.ZERO
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -62,6 +89,13 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _process(delta:float) -> void:
+	if Input.is_action_just_pressed("item1"):
+		if inventory[0] == "flashlight":
+			using = "flashlight"
+			inHand()
+		elif inventory[0] == "pistol":
+			using = "pistol"
+	
 	if velocity.length() > 0.1:
 		bob_time += delta * bob_frequency
 		camera.position.y = camera_start_position.y + sin(bob_time) * bob_amplitude
@@ -87,6 +121,18 @@ func _process(delta:float) -> void:
 
 	if Input.is_action_just_pressed("reload") and reloading==false:
 		reload()
+		
+	if Input.is_action_pressed("aim"):
+		aiming = true
+	else:
+		aiming = false
+
+	if aiming:
+		$Head/Camera3D/wppl.position = $Head/Camera3D/wppl.position.lerp(aim_position, delta * aim_speed)
+	else:
+		$Head/Camera3D/wppl.position = $Head/Camera3D/wppl.position.lerp(normal_position, delta * aim_speed)
+		
+		
 
 func reload():
 	reloading = true
