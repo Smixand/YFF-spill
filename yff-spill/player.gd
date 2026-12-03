@@ -15,8 +15,15 @@ var ammo = 12
 @export var weapon : PackedScene
 @export var bullet_scene : PackedScene
 
+@export var bob_frequency = 2.0
+@export var bob_amplitude = 0.04
+
+var bob_time = 0.0
+var camera_start_position: Vector3
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	camera_start_position = camera.position	
 
 func pickup_weapon():
 	var equip = weapon.instantiate()
@@ -55,6 +62,21 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _process(delta:float) -> void:
+	if velocity.length() > 0.1:
+		bob_time += delta * bob_frequency
+		camera.position.y = camera_start_position.y + sin(bob_time) * bob_amplitude
+	else:
+		camera.position.y = lerp(camera.position.y, camera_start_position.y, delta * 5.0)
+	
+	var target_tilt = 0.0
+
+	if Input.is_action_pressed("tilt_left"):
+		target_tilt = deg_to_rad(4)
+	elif Input.is_action_pressed("tilt_right"):
+		target_tilt = deg_to_rad(-4)
+
+	camera.rotation.z = lerp(camera.rotation.z, target_tilt, delta * 5.0)
+	
 	if Input.is_action_just_pressed("shoot"):
 		if guneq and ammo>0:
 			var bullet = bullet_scene.instantiate()
