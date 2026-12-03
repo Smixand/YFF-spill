@@ -5,7 +5,9 @@ var speed = 5.0
 const JUMP_VELOCITY = 4.5
 const sensitivity = 0.01
 
-var gun = "arms"
+var guneq = false
+var reloading = false
+var ammo = 12
 
 @onready var head = $Head
 @onready var camera = $Head/Camera3D
@@ -18,7 +20,8 @@ func _ready():
 
 func pickup_weapon():
 	var equip = weapon.instantiate()
-	$Head/wppl.add_child(equip)
+	guneq = true
+	$Head/Camera3D/wppl.add_child(equip)
 	equip.position = Vector3.ZERO	
 
 func _unhandled_input(event):
@@ -51,14 +54,20 @@ func _physics_process(delta: float) -> void:
 		
 	move_and_slide()
 
-#func _process(delta:float) -> void:
-	#if Input.is_action_just_pressed("shoot"):
-		#if gun == "glock":
-		#	var bullet = bullet_scene.instantiate()
-		#	get_tree().current_scene.add_child(bullet)
+func _process(delta:float) -> void:
+	if Input.is_action_just_pressed("shoot"):
+		if guneq and ammo>0:
+			var bullet = bullet_scene.instantiate()
+			get_tree().current_scene.add_child(bullet)
+			bullet.global_transform = $Head/Camera3D/wppl/BulletSpawn.global_transform
+			ammo = ammo - 1
 
-		#	bullet.global_transform = $Head/Camera3D/wppl/BulletSpawn.global_transform
-		
+	if Input.is_action_just_pressed("reload") and not reloading:
+		reload()
 
-
+func reload():
+	reloading = true
+	await get_tree().create_timer(3).timeout
+	ammo = 12
+	reloading = false
 	

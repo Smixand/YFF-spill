@@ -35,7 +35,7 @@ environment = SubResource("Environment_37kl0")
 camera_attributes = SubResource("CameraAttributesPractical_8uh7m")
 
 [node name="CharacterBody3D" parent="." unique_id=1957260017 instance=ExtResource("2_8uh7m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42652512, 3.5637455, -3.3343964)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7219124, 1.7490587, -3.607398)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=297097179]
 
