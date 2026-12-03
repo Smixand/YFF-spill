@@ -73,5 +73,4 @@ texture = ExtResource("2_6uqi0")
 stretch_mode = 3
 
 [node name="Area3D" parent="." unique_id=210033974 instance=ExtResource("3_6uqi0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.007698, 0)
-script = null
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9097749, 0)
