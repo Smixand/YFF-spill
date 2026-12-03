@@ -71,9 +71,9 @@ func _process(delta:float) -> void:
 	var target_tilt = 0.0
 
 	if Input.is_action_pressed("tilt_left"):
-		target_tilt = deg_to_rad(4)
+		target_tilt = deg_to_rad(20)
 	elif Input.is_action_pressed("tilt_right"):
-		target_tilt = deg_to_rad(-4)
+		target_tilt = deg_to_rad(-20)
 
 	camera.rotation.z = lerp(camera.rotation.z, target_tilt, delta * 5.0)
 	
@@ -82,13 +82,15 @@ func _process(delta:float) -> void:
 			var bullet = bullet_scene.instantiate()
 			get_tree().current_scene.add_child(bullet)
 			bullet.global_transform = $Head/Camera3D/wppl/BulletSpawn.global_transform
+			$ShootSound.play()
 			ammo = ammo - 1
 
-	if Input.is_action_just_pressed("reload") and not reloading:
+	if Input.is_action_just_pressed("reload") and reloading==false:
 		reload()
 
 func reload():
 	reloading = true
+	$ReloadSound.play()
 	await get_tree().create_timer(3).timeout
 	ammo = 12
 	reloading = false

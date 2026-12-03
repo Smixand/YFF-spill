@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://ihbdufiblrq3" path="res://player.gd" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://q5kq1p1gjx3n" path="res://glock.tscn" id="2_onrkg"]
 [ext_resource type="PackedScene" uid="uid://b1de8u1xx7r70" path="res://bullet.tscn" id="3_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://bhyl8707po115" path="res://assets/audio/eaglaxle-gun-shot-2-530789.mp3" id="4_hqtel"]
+[ext_resource type="AudioStream" uid="uid://dl38siqbqthuu" path="res://assets/audio/reload-gun-sound_CpHCnmK.mp3" id="5_sweqy"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_nfc4p"]
 height = 2.7163086
@@ -31,7 +33,13 @@ fov = 80.0
 far = 500.0
 
 [node name="wppl" type="Node3D" parent="Head/Camera3D" unique_id=1900317225 groups=["player"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.634044, -0.13150555, -0.9394237)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65769345, -0.18447351, -1.0029846)
 
 [node name="BulletSpawn" type="Node3D" parent="Head/Camera3D/wppl" unique_id=2101505180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045093596, 0, -0.16691661)
+
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="." unique_id=2116755958]
+stream = ExtResource("4_hqtel")
+
+[node name="ReloadSound" type="AudioStreamPlayer3D" parent="." unique_id=909769741]
+stream = ExtResource("5_sweqy")

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://q5kq1p1gjx3n"]
 
-[ext_resource type="PackedScene" uid="uid://ygco626wpcn0" path="res://LEVEL/glock 1.blend" id="1_qxs6g"]
+[ext_resource type="PackedScene" uid="uid://cyjpeih3x2ni3" path="res://assets/pistol.blend" id="1_qxs6g"]
 
 [node name="Node3D" type="Node3D" unique_id=1553275270]
 
-[node name="glock 1" parent="." unique_id=1408639681 instance=ExtResource("1_qxs6g")]
-transform = Transform3D(-6.4393864, 0, -1.464304e-06, 0, 9.020698, 0, 5.62949e-07, 0, -16.749685, -0.098576665, -9.289057, -1.8518578)
+[node name="pistol" parent="." unique_id=544831008 instance=ExtResource("1_qxs6g")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
