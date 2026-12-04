@@ -47,6 +47,8 @@ func pickup_weapon(newitem):
 
 			
 func inHand():
+	for child in $Head/Camera3D/wppl.get_children():
+		child.queue_free()
 	if using == "pistol":
 		var equip = weapon.instantiate()
 		guneq = true
@@ -57,6 +59,8 @@ func inHand():
 		guneq = true
 		$Head/Camera3D/wppl.add_child(equip)
 		equip.position = Vector3.ZERO
+	#if using == "arms":
+		
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -95,6 +99,30 @@ func _process(delta:float) -> void:
 			inHand()
 		elif inventory[0] == "pistol":
 			using = "pistol"
+			inHand()
+		elif inventory[0] == "arms":
+			using = "arms"
+			inHand()
+	if Input.is_action_just_pressed("item2"):
+		if inventory[1] == "flashlight":
+			using = "flashlight"
+			inHand()
+		elif inventory[1] == "pistol":
+			using = "pistol"
+			inHand()
+		elif inventory[1] == "arms":
+			using = "arms"
+			inHand()
+	if Input.is_action_just_pressed("item3"):
+		if inventory[2] == "flashlight":
+			using = "flashlight"
+			inHand()
+		elif inventory[2] == "pistol":
+			using = "pistol"
+			inHand()
+		elif inventory[2] == "arms":
+			using = "arms"
+			inHand()
 	
 	if velocity.length() > 0.1:
 		bob_time += delta * bob_frequency
