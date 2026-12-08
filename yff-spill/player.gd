@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-
+var health = 100
 var speed = 5.0
 const JUMP_VELOCITY = 4.5
 const sensitivity = 0.01
@@ -37,6 +37,10 @@ func _ready():
 	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	camera_start_position = camera.position	
+
+func take_damage():
+	health = health - 15
+	print(health)
 
 func pickup_weapon(newitem):
 	for x in range(inventory.size()):
@@ -123,6 +127,9 @@ func _process(delta:float) -> void:
 		elif inventory[2] == "arms":
 			using = "arms"
 			inHand()
+	if Input.is_action_just_pressed("uneqiup"):
+		using = "arms"
+		inHand()
 	
 	if velocity.length() > 0.1:
 		bob_time += delta * bob_frequency
@@ -143,7 +150,7 @@ func _process(delta:float) -> void:
 		if guneq and ammo>0:
 			var bullet = bullet_scene.instantiate()
 			get_tree().current_scene.add_child(bullet)
-			bullet.global_transform = $Head/Camera3D/wppl/BulletSpawn.global_transform
+			bullet.global_transform = $Head/Camera3D/wppl.global_transform
 			$ShootSound.play()
 			ammo = ammo - 1
 

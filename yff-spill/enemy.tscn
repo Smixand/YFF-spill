@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dwgbhie6efk6v"]
+
+[ext_resource type="Script" uid="uid://dhmiv6tgra8ow" path="res://enemy.gd" id="1_7k104"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_nfc4p"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nfc4p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nfc4p"]
+size = Vector3(3.679053, 2.2198029, 3.6034381)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1467089637]
+script = ExtResource("1_7k104")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1525566909]
+mesh = SubResource("CapsuleMesh_nfc4p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=408010871]
+shape = SubResource("CapsuleShape3D_nfc4p")
+
+[node name="AttackRange" type="Area3D" parent="." unique_id=1039995772]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackRange" unique_id=1151550042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14897978, 0.05444765, -0.014242232)
+shape = SubResource("BoxShape3D_nfc4p")
+
+[connection signal="body_entered" from="AttackRange" to="." method="_on_attack_range_body_entered"]
