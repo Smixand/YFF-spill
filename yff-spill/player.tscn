@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ihbdufiblrq3" path="res://player.gd" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://q5kq1p1gjx3n" path="res://glock.tscn" id="2_onrkg"]
-[ext_resource type="PackedScene" uid="uid://dsnt2lb5kcobs" path="res://flashlight.tscn" id="2_sweqy"]
 [ext_resource type="PackedScene" uid="uid://b1de8u1xx7r70" path="res://bullet.tscn" id="3_i3pqv"]
 [ext_resource type="AudioStream" uid="uid://bhyl8707po115" path="res://assets/audio/eaglaxle-gun-shot-2-530789.mp3" id="4_hqtel"]
 [ext_resource type="AudioStream" uid="uid://dl38siqbqthuu" path="res://assets/audio/reload-gun-sound_CpHCnmK.mp3" id="5_sweqy"]
@@ -15,7 +14,6 @@ height = 2.7163086
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1957260017 groups=["player"]]
 script = ExtResource("1_4flbx")
 weapon = ExtResource("2_onrkg")
-flash = ExtResource("2_sweqy")
 bullet_scene = ExtResource("3_i3pqv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1695994795]

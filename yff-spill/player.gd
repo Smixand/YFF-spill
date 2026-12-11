@@ -16,7 +16,6 @@ var using="arms"
 @onready var camera = $Head/Camera3D
 
 @export var weapon : PackedScene
-@export var flash : PackedScene
 @export var bullet_scene : PackedScene
 
 @export var bob_frequency = 2.0
@@ -59,10 +58,10 @@ func inHand():
 		$Head/Camera3D/wppl.add_child(equip)
 		equip.position = Vector3.ZERO
 	if using == "flashlight":
-		var equip = flash.instantiate()
+	#	var equip = flash.instantiate()
 		guneq = true
-		$Head/Camera3D/wppl.add_child(equip)
-		equip.position = Vector3.ZERO
+	#	$Head/Camera3D/wppl.add_child(equip)
+	#	equip.position = Vector3.ZERO
 	#if using == "arms":
 		
 
